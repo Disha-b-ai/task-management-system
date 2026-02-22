@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <h3>Dashboard</h3>
+
+    <div id="stats">
+        <p>Loading...</p>
+    </div>
+</div>
+
+<!-- IMPORTANT: Dashboard script MUST wait -->
+<script>
+    window.onload = async function () {
+
+        // protectPage is now guaranteed to exist
+        protectPage();
+
+        const token = localStorage.getItem("token");
+
+        const res = await fetch("/api/analytics/summary", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        if (!res.ok) {
+            document.getElementById("stats").innerHTML =
+                "<p>Session expired. Please login again.</p>";
+            localStorage.removeItem("token");
+            setTimeout(() => window.location.href = "/", 1500);
+            return;
+        }
+
+        const data = await res.json();
+
+        document.getElementById("stats").innerHTML = `
+        <p>Total Tasks: ${data.total_tasks}</p>
+        <p>Completed: ${data.completed_tasks}</p>
+        <p>Pending: ${data.pending_tasks}</p>
+        <p>Overdue: ${data.overdue_tasks}</p>
+    `;
+    };
+</script>
+
+{% endblock %}

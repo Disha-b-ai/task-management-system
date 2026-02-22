@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Task Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h2>Task Management System</h2>
+    <button onclick="logout()">Logout</button>
+    <hr>
+
+    {% block content %}{% endblock %}
+
+    <!-- 🔴 THIS MUST BE LAST AND EXACT -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+
+</html>

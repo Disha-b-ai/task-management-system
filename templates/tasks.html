@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Tasks</h3>
+
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Priority</th>
+        </tr>
+    </thead>
+    <tbody id="taskTable"></tbody>
+</table>
+
+<script>
+    protectPage();
+    async function loadTasks() {
+        const token = localStorage.getItem("token");
+
+        const res = await fetch("/api/tasks", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const tasks = await res.json();
+        const table = document.getElementById("taskTable");
+
+        table.innerHTML = "";
+
+        tasks.forEach(task => {
+            table.innerHTML += `
+            <tr>
+                <td>${task.id}</td>
+                <td>${task.title}</td>
+                <td>${task.status}</td>
+                <td>${task.priority}</td>
+            </tr>
+        `;
+        });
+    }
+
+    loadTasks();
+</script>
+
+{% endblock %}

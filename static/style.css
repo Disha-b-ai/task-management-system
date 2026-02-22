@@ -1,0 +1,213 @@
+/* ===============================
+   GLOBAL STYLES
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* ===============================
+   HEADER
+================================ */
+
+h2 {
+    margin: 0;
+    padding: 20px;
+    background: #2c3e50;
+    color: #fff;
+    text-align: center;
+    font-weight: 500;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Logout button */
+button[onclick="logout()"] {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+button[onclick="logout()"]:hover {
+    background: #c0392b;
+}
+
+/* ===============================
+   PAGE CONTAINER
+================================ */
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ===============================
+   HEADINGS
+================================ */
+
+h3 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* ===============================
+   FORMS (Login)
+================================ */
+
+form {
+    max-width: 400px;
+    margin: 40px auto;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+form button {
+    width: 100%;
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 4px;
+}
+
+form button:hover {
+    background: #2980b9;
+}
+
+/* ===============================
+   DASHBOARD STATS
+================================ */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-box {
+    background: #ecf0f1;
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.stat-box span {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.stat-box p {
+    margin: 8px 0 0;
+    color: #555;
+}
+
+/* ===============================
+   TABLE (Tasks)
+================================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+thead {
+    background: #34495e;
+    color: white;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+}
+
+tbody tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+tbody tr:hover {
+    background: #eaf2f8;
+}
+
+th {
+    font-weight: 500;
+}
+
+/* ===============================
+   CHART
+================================ */
+
+canvas {
+    margin-top: 30px;
+    max-width: 100%;
+}
+
+/* ===============================
+   MESSAGES
+================================ */
+
+#msg {
+    text-align: center;
+    margin-top: 15px;
+    color: red;
+    font-size: 14px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+    h2 {
+        font-size: 18px;
+    }
+
+    button[onclick="logout()"] {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}

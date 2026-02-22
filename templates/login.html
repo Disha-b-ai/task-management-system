@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <h3>Login</h3>
+
+    <form onsubmit="event.preventDefault(); loginUser();">
+        <input type="email" id="email" placeholder="Email" required />
+
+        <input type="password" id="password" placeholder="Password" required />
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+    async function loginUser() {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        const res = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            // ✅ CORRECT TOKEN STORAGE (THIS FIXES 422)
+            localStorage.setItem("token", data.access_token);
+
+            // Redirect ONLY after token is saved
+            window.location.href = "/dashboard";
+        } else {
+            document.getElementById("msg").innerText =
+                data.error || "Login failed";
+        }
+    }
+</script>
+
+{% endblock %}
